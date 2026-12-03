@@ -37,8 +37,12 @@ export function numero(v) {
 }
 
 // Aceita número de série do Sheets, "dd/mm/aaaa" ou ISO "aaaa-mm-dd".
+// Números pequenos (ex.: 56 digitado numa coluna de data) não são datas válidas:
+// só aceitamos séries a partir de 1970 (25569), senão viram datas de 1900.
+const SERIE_MINIMA = 25569;
 export function data(v) {
-  if (typeof v === 'number' && v > 0) {
+  if (typeof v === 'number') {
+    if (v < SERIE_MINIMA) return null;
     const d = new Date(Date.UTC(1899, 11, 30) + Math.round(v) * 86400000);
     return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
   }
@@ -89,7 +93,7 @@ export function limparCursos(valores) {
 // campos vazios da participação com os dados do cadastro de cursos.
 export function limparParticipacoes(valores, cursos) {
   const porCodigo = new Map(cursos.map((c) => [c.codigo, c]));
-  const problemas = { semServidor: 0, semEvento: 0, campoInvalido: 0, semCursoCadastrado: 0 };
+  const problemas = { semServidor: 0, semEvento: 0, campoInvalido: 0, semCursoCadastrado: 0, dataInvalida: 0 };
 
   const registros = linhasParaObjetos(valores).map((r) => {
     const processo = texto(r.processo);
@@ -106,6 +110,9 @@ export function limparParticipacoes(valores, cursos) {
 
     const inicio = data(r.data_de_inicio_do_curso);
     const conclusao = data(r.data_de_conclusao_do_curso);
+    if ((texto(r.data_de_inicio_do_curso) && !inicio) || (texto(r.data_de_conclusao_do_curso) && !conclusao)) {
+      problemas.dataInvalida++;
+    }
 
     return {
       processo,

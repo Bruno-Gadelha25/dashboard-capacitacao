@@ -42,6 +42,7 @@ function mostrarQualidade(p) {
   if (p.semServidor) partes.push(`${p.semServidor} sem nome do servidor`);
   if (p.semEvento) partes.push(`${p.semEvento} sem nome do curso (completado pelo cadastro)`);
   if (p.campoInvalido) partes.push(`${p.campoInvalido} com "É gestor?" inválido`);
+  if (p.dataInvalida) partes.push(`${p.dataInvalida} com data inválida (desconsiderada)`);
   if (p.semCursoCadastrado) partes.push(`${p.semCursoCadastrado} sem curso cadastrado`);
   el('qualidade').textContent = partes.length
     ? `Qualidade dos dados: ${partes.join(' · ')}.`

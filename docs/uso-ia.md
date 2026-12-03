@@ -48,6 +48,7 @@ O que a IA fez a partir do prompt 1, em resumo:
 | 2 | O topo continuava mostrando "Carregando…" quando a planilha dava erro ou estava vazia | no teste do erro 403 e da planilha vazia | `js/app.js` agora escreve "Dados indisponíveis" ou "Planilha sem dados". |
 | 3 | Risco de expor o `.env` no servidor local | revisão de segurança do `server-local.mjs` | o servidor local recusa caminhos que começam com `.env`, `api` ou `..` (testado: responde 404). |
 | 4 | A restrição por referenciador sugerida pelo enunciado não funciona com chamadas feitas pelo servidor | análise da arquitetura | ver item 2 da seção 4. |
+| 5 | Números soltos em colunas de data (`56` e `34` na conclusão, `67` na inclusão de um curso) eram lidos como datas de 1900, e essas participações contavam como concluídas | só apareceu no primeiro teste com a API real em produção: a cópia usada nos testes locais trazia esses valores como texto, e a API devolve como número | `data()` em `js/transformacao.js` só aceita número de série a partir de 1970; o resto é descartado e contado como "data inválida" na linha de qualidade dos dados. |
 
 Como os testes foram feitos: a IA criou, fora do repositório, um simulador da Sheets API que devolvia uma cópia dos dados reais, para validar KPIs, filtros e os cenários de erro (403, falha de rede e aba vazia) sem gastar a chave. Esse simulador **não faz parte do projeto entregue**.
 
