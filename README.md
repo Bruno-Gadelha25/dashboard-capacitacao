@@ -4,7 +4,7 @@ Dashboard web em HTML, CSS e JavaScript que lê, em tempo real, as planilhas de 
 
 Exercício prático da disciplina **Laboratório de Inovação IV** (Prof. Edilberto Silva).
 
-- **Dashboard publicado:** https://SEU-PROJETO.vercel.app  <!-- substituir após o deploy -->
+- **Dashboard publicado:** https://dashboard-capacitacao-dun.vercel.app
 - **Planilhas de origem (leitura):**
   - ParticipacaoCurso: https://docs.google.com/spreadsheets/d/1VnuZbcm8OagEnWVmgk1x4WizrwhKPReigAswvskvegI
   - Curso: https://docs.google.com/spreadsheets/d/1WutLpADbAOq4OArnqjFcAV686WqjSl7N3e58gKgjUdI
@@ -191,8 +191,8 @@ Pré-requisitos: **Node.js 18 ou superior** e uma chave da Google Sheets API.
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-   cd SEU-REPOSITORIO
+   git clone https://github.com/Bruno-Gadelha25/dashboard-capacitacao.git
+   cd dashboard-capacitacao
    ```
 2. Crie a chave de API:
    1. Acesse https://console.cloud.google.com e crie um projeto.
