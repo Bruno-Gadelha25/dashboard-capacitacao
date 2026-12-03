@@ -1,0 +1,13 @@
+{
+  "name": "dashboard-capacitacao",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dashboard HTML de capacitação de servidores conectado ao Google Sheets (Sheets API v4).",
+  "type": "module",
+  "scripts": {
+    "dev": "node server-local.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
