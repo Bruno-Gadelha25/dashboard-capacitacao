@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de Capacitação de Servidores</title>
+  <meta name="description" content="Dashboard de participação em cursos de capacitação, com dados lidos do Google Sheets.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232563eb'/><path d='M8 22V14M14 22V9M20 22v-6M26 22V12' stroke='white' stroke-width='3' stroke-linecap='round'/></svg>">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-titulo">
+      <h1>Painel de Capacitação de Servidores</h1>
+      <p class="subtitulo">Participações em cursos dos programas PDS e PDL · fonte: Google Sheets</p>
+    </div>
+    <div class="topo-acoes">
+      <div class="status">
+        <span id="atualizado-em">Carregando…</span>
+        <span id="intervalo" class="status-secundario"></span>
+      </div>
+      <button id="botao-atualizar" class="botao" type="button">Atualizar agora</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="estado-carregando" class="aviso" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Buscando dados da planilha…</p>
+    </section>
+
+    <section id="estado-erro" class="aviso aviso-erro" role="alert" hidden>
+      <h2 id="erro-titulo">Não foi possível carregar os dados</h2>
+      <p id="erro-mensagem"></p>
+      <button id="botao-tentar" class="botao" type="button">Tentar novamente</button>
+    </section>
+
+    <section id="estado-vazio" class="aviso" hidden>
+      <h2>A planilha está vazia</h2>
+      <p>Nenhuma participação foi encontrada na planilha de origem. Quando houver dados, eles aparecerão aqui.</p>
+    </section>
+
+    <div id="painel" hidden>
+      <section class="filtros" aria-label="Filtros">
+        <label>Ano de início
+          <select id="filtro-ano"></select>
+        </label>
+        <label>Programa
+          <select id="filtro-programa"></select>
+        </label>
+        <label>Unidade
+          <select id="filtro-unidade"></select>
+        </label>
+        <label>Modalidade
+          <select id="filtro-modalidade"></select>
+        </label>
+        <button id="limpar-filtros" class="botao botao-secundario" type="button">Limpar filtros</button>
+        <span id="contagem-filtro" class="contagem"></span>
+      </section>
+
+      <section class="kpis" aria-label="Indicadores">
+        <article class="kpi">
+          <h2>Participações</h2>
+          <p class="kpi-valor" id="kpi-participacoes">—</p>
+          <p class="kpi-detalhe" id="kpi-participacoes-detalhe"></p>
+        </article>
+        <article class="kpi">
+          <h2>Servidores capacitados</h2>
+          <p class="kpi-valor" id="kpi-servidores">—</p>
+          <p class="kpi-detalhe" id="kpi-servidores-detalhe"></p>
+        </article>
+        <article class="kpi">
+          <h2>Horas de capacitação</h2>
+          <p class="kpi-valor" id="kpi-horas">—</p>
+          <p class="kpi-detalhe" id="kpi-horas-detalhe"></p>
+        </article>
+        <article class="kpi">
+          <h2>Taxa de conclusão</h2>
+          <p class="kpi-valor" id="kpi-conclusao">—</p>
+          <p class="kpi-detalhe" id="kpi-conclusao-detalhe"></p>
+        </article>
+        <article class="kpi">
+          <h2>Investimento contratado</h2>
+          <p class="kpi-valor" id="kpi-investimento">—</p>
+          <p class="kpi-detalhe" id="kpi-investimento-detalhe"></p>
+        </article>
+      </section>
+
+      <section class="grade">
+        <article class="cartao cartao-largo">
+          <h2>Como a procura por cursos evolui ao longo do tempo?</h2>
+          <p class="pergunta">Participações iniciadas por mês</p>
+          <div class="area-grafico"><canvas id="grafico-mensal" aria-label="Gráfico de linha: participações por mês" role="img"></canvas></div>
+        </article>
+        <article class="cartao">
+          <h2>Quais unidades mais se capacitam?</h2>
+          <p class="pergunta">Participações por unidade</p>
+          <div class="area-grafico"><canvas id="grafico-unidades" aria-label="Gráfico de barras: participações por unidade" role="img"></canvas></div>
+        </article>
+        <article class="cartao">
+          <h2>Que tipo de capacitação predomina?</h2>
+          <p class="pergunta">Participações por categoria do curso</p>
+          <div class="area-grafico"><canvas id="grafico-categorias" aria-label="Gráfico de rosca: participações por categoria" role="img"></canvas></div>
+        </article>
+        <article class="cartao cartao-largo">
+          <h2>Quais cursos têm maior procura?</h2>
+          <p class="pergunta">Top 10 cursos por número de participantes</p>
+          <div class="tabela-rolagem">
+            <table id="tabela-cursos">
+              <thead>
+                <tr>
+                  <th>Curso</th><th>Programa</th><th>Categoria</th>
+                  <th class="num">Carga</th><th class="num">Valor contratado</th>
+                  <th class="num">Participantes</th><th class="num">Conclusão</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <p id="qualidade" class="qualidade"></p>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    Laboratório de Inovação IV · Dados lidos em tempo real pela Google Sheets API v4
+  </footer>
+</body>
+</html>
